@@ -4,7 +4,7 @@ uvicorn[standard]==0.54.0
 jinja2==3.1.6
 python-multipart==0.0.32
 cryptography==50.0.1
-pydantic==2.13.5
+pydantic==2.14.4
 requests==2.34.2
 # CA bundle (via requests): floor, not pin, so every rebuild gets the newest one; 2026.10.18 fixes CVE-2026-144304
 certifi>=2026.10.18
