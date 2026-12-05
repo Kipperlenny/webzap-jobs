@@ -1,5 +1,9 @@
 # Build context: the repository root (see docker-compose.yml), so the image also contains the job sources.
 FROM python:3.12-slim
+# The base image lags behind Debian security updates: install them. Bump APT_REFRESH to force this layer to rerun
+# (Docker reuses a cached layer otherwise); deploy.sh also pulls a fresh base image on every deploy.
+ARG APT_REFRESH=2026-12-05
+RUN apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/lib/apt/lists/*
 ARG GIT_COMMIT=dev
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 GIT_COMMIT=$GIT_COMMIT
 WORKDIR /app
